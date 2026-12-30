@@ -81,24 +81,23 @@ class EndpointCache:
 
     def store(
         self, key: CacheKey, url: str, *, ttl: float, old: _CachedEndpoint
-    ) -> str:
-        """Cache a URL in place of ``old``, the entry ``lookup`` returned, and return the one
-        to use. ``ttl`` is in seconds."""
+    ) -> _CachedEndpoint:
+        """Cache a URL in place of ``old`` and return the endpoint to use. ``ttl`` is in seconds."""
         with self._lock:
             current = self._endpoints.get(key)
             if current is not old:
                 # Another call dropped or replaced it meanwhile, so it knows better.
-                return current.url if current and current.url else url
-            self._endpoints[key] = _CachedEndpoint(
+                return current if current and current.url else _CachedEndpoint(url)
+            endpoint = _CachedEndpoint(
                 url, refresh_at=self._clock() + ttl * self.REFRESH_AFTER
             )
-            return url
+            self._endpoints[key] = endpoint
+            return endpoint
 
-    def discard(self, key: CacheKey, url: str) -> None:
-        """Forget a URL that stopped working, unless another call has replaced it already."""
+    def discard(self, key: CacheKey, used: _CachedEndpoint) -> None:
+        """Forget an endpoint that stopped working, unless another call has replaced it already."""
         with self._lock:
-            endpoint = self._endpoints.get(key)
-            if endpoint is not None and endpoint.url == url:
+            if self._endpoints.get(key) is used:
                 del self._endpoints[key]
 
 
@@ -113,7 +112,7 @@ def _store_first(
     key: CacheKey,
     output: capo_timestream_query.types.describe_endpoints_response.DescribeEndpointsResponse,
     old: _CachedEndpoint,
-) -> str:
+) -> _CachedEndpoint:
     if not output["endpoints"]:
         raise EndpointError("DescribeEndpoints returned no endpoints")
     # They come in order of priority.
@@ -170,24 +169,23 @@ def discover_endpoint(cache: EndpointCache) -> Interceptor[TInput, TOutput]:
             )
         key = _cache_key(options, access_key)
         endpoint, must_discover = cache.lookup(key)
-        url = endpoint.url
         if must_discover:
             try:
                 output, response = describe_endpoints(options, {})
                 response.close()
-                url = _store_first(cache, key, output, old=endpoint)
+                endpoint = _store_first(cache, key, output, old=endpoint)
             except Exception as exc:
                 # Another call may have dropped or replaced the old endpoint meanwhile.
-                url = cache.lookup(key)[0].url
-                if url is None:
+                endpoint, _ = cache.lookup(key)
+                if endpoint.url is None:
                     raise
-                _log_failed_refresh(url, exc)
-        options.discovered_endpoint = url
+                _log_failed_refresh(endpoint.url, exc)
+        options.discovered_endpoint = endpoint.url
         try:
             return next(replace(request, options=options))
         except ServiceError as exc:
-            if url is not None and _is_invalid_endpoint(exc):
-                cache.discard(key, url)
+            if _is_invalid_endpoint(exc):
+                cache.discard(key, endpoint)
                 # The next attempt discovers a new endpoint.
                 exc.is_retryable = True
             raise
@@ -223,24 +221,23 @@ def adiscover_endpoint(cache: EndpointCache) -> AsyncInterceptor[TInput, TOutput
             )
         key = _cache_key(options, access_key)
         endpoint, must_discover = cache.lookup(key)
-        url = endpoint.url
         if must_discover:
             try:
                 output, response = await async_describe_endpoints(options, {})
                 await response.aclose()
-                url = _store_first(cache, key, output, old=endpoint)
+                endpoint = _store_first(cache, key, output, old=endpoint)
             except Exception as exc:
                 # Another call may have dropped or replaced the old endpoint meanwhile.
-                url = cache.lookup(key)[0].url
-                if url is None:
+                endpoint, _ = cache.lookup(key)
+                if endpoint.url is None:
                     raise
-                _log_failed_refresh(url, exc)
-        options.discovered_endpoint = url
+                _log_failed_refresh(endpoint.url, exc)
+        options.discovered_endpoint = endpoint.url
         try:
             return await next(replace(request, options=options))
         except ServiceError as exc:
-            if url is not None and _is_invalid_endpoint(exc):
-                cache.discard(key, url)
+            if _is_invalid_endpoint(exc):
+                cache.discard(key, endpoint)
                 # The next attempt discovers a new endpoint.
                 exc.is_retryable = True
             raise

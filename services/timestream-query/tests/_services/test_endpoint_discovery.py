@@ -616,6 +616,31 @@ def test_a_late_error_does_not_drop_the_new_endpoint(
     ]
 
 
+def test_a_late_error_does_not_drop_an_endpoint_that_works_again(
+    make_client: MakeClient, service: FakeTimestream
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    service.cell = CELL_2
+    service.calls.clear()
+
+    def recover() -> None:
+        with pytest.raises(InvalidEndpointException):
+            in_another_thread(lambda: client.cancel_query(retry_max_attempts=1))()
+        service.cell = CELL_1
+        in_another_thread(client.cancel_query)()
+
+    service.meanwhile["CancelQuery"] = recover
+    client.cancel_query()
+    assert service.calls == [
+        (CELL_1, "CancelQuery"),
+        (CELL_1, "CancelQuery"),
+        DISCOVERY,
+        (CELL_1, "CancelQuery"),
+        (CELL_1, "CancelQuery"),
+    ]
+
+
 def test_the_least_recently_used_endpoint_is_dropped_first(
     make_client: MakeClient, service: FakeTimestream, monkeypatch: pytest.MonkeyPatch
 ) -> None:
