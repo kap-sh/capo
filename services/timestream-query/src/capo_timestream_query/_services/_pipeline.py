@@ -215,6 +215,7 @@ class OperationOptions:
     use_fips: bool | None = None
     region: str | None = None
     endpoint: str | None = None
+    discovered_endpoint: str | None = None
     retry_max_attempts: int | None = None
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
@@ -230,6 +231,7 @@ class AsyncOperationOptions:
     use_fips: bool | None = None
     region: str | None = None
     endpoint: str | None = None
+    discovered_endpoint: str | None = None
     retry_max_attempts: int | None = None
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
