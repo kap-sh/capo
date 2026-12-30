@@ -20,6 +20,10 @@ from capo_timestream_query._auth._providers import (
 from capo_timestream_query._auth._zapros_handler import AuthMiddleware
 from capo_timestream_query._pagination import resolve_path as _resolve_path
 from capo_timestream_query._services._aws_config import aws_config
+from capo_timestream_query._services._endpoint_discovery import (
+    EndpointCache,
+    discover_endpoint,
+)
 from capo_timestream_query._services._pipeline import (
     Interceptor,
     OperationLogging,
@@ -147,6 +151,8 @@ class TimestreamQueryClient:
         self._retry_quota = ThreadSafeRetryQuota()
         # One send-rate limiter too, used when retry_mode is adaptive.
         self._rate_limiter = ThreadSafeRateLimiter()
+        # The endpoints the service told us to use, shared by all operations.
+        self._endpoint_cache = EndpointCache()
         if credentials is not None and credentials_provider is not None:
             warnings.warn(
                 "Both credentials and credentials_provider given; provider takes precedence"
@@ -178,6 +184,7 @@ class TimestreamQueryClient:
         self,
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
+        discovers_endpoint: bool = False,
     ) -> tuple[Iterable[Interceptor[Any, Any]], OperationOptions]:
         overrides: TimestreamQueryClientConfig = config_overrides or {}
         interceptors_: list[Interceptor[Any, Any]] = [
@@ -190,6 +197,8 @@ class TimestreamQueryClient:
             interceptors_.append(log_operation(operation_logging))
         interceptors_.append(retry())
         interceptors_.append(rate_limit())
+        if discovers_endpoint:
+            interceptors_.append(discover_endpoint(self._endpoint_cache))
         options_: OperationOptions = OperationOptions(
             client=self._client,
             retry_quota=self._retry_quota,
@@ -246,7 +255,7 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CancelQuery")
+            config_overrides, OperationLogging("CancelQuery"), discovers_endpoint=True
         )
         input_: capo_timestream_query.types.cancel_query_request.CancelQueryRequest = {
             "query_id": query_id
@@ -332,6 +341,7 @@ class TimestreamQueryClient:
         interceptors_, options_ = self.operation_options(
             config_overrides,
             OperationLogging("CreateScheduledQuery", redact_input=_redact_input),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.create_scheduled_query_request.CreateScheduledQueryRequest = {
             "name": name,
@@ -393,7 +403,9 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DeleteScheduledQuery")
+            config_overrides,
+            OperationLogging("DeleteScheduledQuery"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.delete_scheduled_query_request.DeleteScheduledQueryRequest = {
             "scheduled_query_arn": scheduled_query_arn
@@ -435,7 +447,9 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeAccountSettings")
+            config_overrides,
+            OperationLogging("DescribeAccountSettings"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.describe_account_settings_request.DescribeAccountSettingsRequest = {}
 
@@ -533,6 +547,7 @@ class TimestreamQueryClient:
         interceptors_, options_ = self.operation_options(
             config_overrides,
             OperationLogging("DescribeScheduledQuery", redact_output=_redact_output),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.describe_scheduled_query_request.DescribeScheduledQueryRequest = {
             "scheduled_query_arn": scheduled_query_arn
@@ -601,6 +616,7 @@ class TimestreamQueryClient:
         interceptors_, options_ = self.operation_options(
             config_overrides,
             OperationLogging("ExecuteScheduledQuery", redact_input=_redact_input),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.execute_scheduled_query_request.ExecuteScheduledQueryRequest = {
             "scheduled_query_arn": scheduled_query_arn,
@@ -661,7 +677,9 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListScheduledQueries")
+            config_overrides,
+            OperationLogging("ListScheduledQueries"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.list_scheduled_queries_request.ListScheduledQueriesRequest = {}
         if max_results is not None:
@@ -745,7 +763,9 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListTagsForResource")
+            config_overrides,
+            OperationLogging("ListTagsForResource"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
             "resource_arn": resource_arn
@@ -852,6 +872,7 @@ class TimestreamQueryClient:
             OperationLogging(
                 "PrepareQuery", redact_input=_redact_input, redact_output=_redact_output
             ),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.prepare_query_request.PrepareQueryRequest = {
             "query_string": query_string
@@ -927,7 +948,9 @@ class TimestreamQueryClient:
             return capo_timestream_query.types.query_request.redact_sensitive(input_)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("Query", redact_input=_redact_input)
+            config_overrides,
+            OperationLogging("Query", redact_input=_redact_input),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.query_request.QueryRequest = {
             "query_string": query_string
@@ -1023,7 +1046,7 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("TagResource")
+            config_overrides, OperationLogging("TagResource"), discovers_endpoint=True
         )
         input_: capo_timestream_query.types.tag_resource_request.TagResourceRequest = {
             "resource_arn": resource_arn,
@@ -1074,7 +1097,7 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UntagResource")
+            config_overrides, OperationLogging("UntagResource"), discovers_endpoint=True
         )
         input_: capo_timestream_query.types.untag_resource_request.UntagResourceRequest = {
             "resource_arn": resource_arn,
@@ -1134,7 +1157,9 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateAccountSettings")
+            config_overrides,
+            OperationLogging("UpdateAccountSettings"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.update_account_settings_request.UpdateAccountSettingsRequest = {}
         if max_query_tcu is not None:
@@ -1188,7 +1213,9 @@ class TimestreamQueryClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateScheduledQuery")
+            config_overrides,
+            OperationLogging("UpdateScheduledQuery"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_query.types.update_scheduled_query_request.UpdateScheduledQueryRequest = {
             "scheduled_query_arn": scheduled_query_arn,

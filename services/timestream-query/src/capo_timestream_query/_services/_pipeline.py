@@ -219,6 +219,7 @@ class OperationOptions:
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
     anonymous: bool | None = None
+    discovered_endpoint: str | None = None
 
 
 @dataclass
@@ -234,6 +235,7 @@ class AsyncOperationOptions:
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
     anonymous: bool | None = None
+    discovered_endpoint: str | None = None
 
 
 @dataclass

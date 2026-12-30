@@ -20,6 +20,10 @@ from capo_timestream_write._auth._providers import (
 from capo_timestream_write._auth._zapros_handler import AuthMiddleware
 from capo_timestream_write._pagination import resolve_path as _resolve_path
 from capo_timestream_write._services._aws_config import aws_config
+from capo_timestream_write._services._endpoint_discovery import (
+    EndpointCache,
+    discover_endpoint,
+)
 from capo_timestream_write._services._pipeline import (
     Interceptor,
     OperationLogging,
@@ -147,6 +151,8 @@ class TimestreamWriteClient:
         self._retry_quota = ThreadSafeRetryQuota()
         # One send-rate limiter too, used when retry_mode is adaptive.
         self._rate_limiter = ThreadSafeRateLimiter()
+        # The endpoints the service told us to use, shared by all operations.
+        self._endpoint_cache = EndpointCache()
         if credentials is not None and credentials_provider is not None:
             warnings.warn(
                 "Both credentials and credentials_provider given; provider takes precedence"
@@ -178,6 +184,7 @@ class TimestreamWriteClient:
         self,
         config_overrides: Optional[TimestreamWriteClientConfig] = None,
         operation_logging: OperationLogging | None = None,
+        discovers_endpoint: bool = False,
     ) -> tuple[Iterable[Interceptor[Any, Any]], OperationOptions]:
         overrides: TimestreamWriteClientConfig = config_overrides or {}
         interceptors_: list[Interceptor[Any, Any]] = [
@@ -190,6 +197,8 @@ class TimestreamWriteClient:
             interceptors_.append(log_operation(operation_logging))
         interceptors_.append(retry())
         interceptors_.append(rate_limit())
+        if discovers_endpoint:
+            interceptors_.append(discover_endpoint(self._endpoint_cache))
         options_: OperationOptions = OperationOptions(
             client=self._client,
             retry_quota=self._retry_quota,
@@ -276,6 +285,7 @@ class TimestreamWriteClient:
         interceptors_, options_ = self.operation_options(
             config_overrides,
             OperationLogging("CreateBatchLoadTask", redact_input=_redact_input),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.create_batch_load_task_request.CreateBatchLoadTaskRequest = {
             "data_source_configuration": data_source_configuration,
@@ -342,7 +352,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateDatabase")
+            config_overrides,
+            OperationLogging("CreateDatabase"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.create_database_request.CreateDatabaseRequest = {
             "database_name": database_name
@@ -412,7 +424,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateTable")
+            config_overrides, OperationLogging("CreateTable"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.create_table_request.CreateTableRequest = {
             "database_name": database_name,
@@ -469,7 +481,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DeleteDatabase")
+            config_overrides,
+            OperationLogging("DeleteDatabase"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.delete_database_request.DeleteDatabaseRequest = {
             "database_name": database_name
@@ -519,7 +533,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DeleteTable")
+            config_overrides, OperationLogging("DeleteTable"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.delete_table_request.DeleteTableRequest = {
             "database_name": database_name,
@@ -569,7 +583,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeBatchLoadTask")
+            config_overrides,
+            OperationLogging("DescribeBatchLoadTask"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.describe_batch_load_task_request.DescribeBatchLoadTaskRequest = {
             "task_id": task_id
@@ -619,7 +635,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeDatabase")
+            config_overrides,
+            OperationLogging("DescribeDatabase"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.describe_database_request.DescribeDatabaseRequest = {
             "database_name": database_name
@@ -710,7 +728,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeTable")
+            config_overrides, OperationLogging("DescribeTable"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.describe_table_request.DescribeTableRequest = {
             "database_name": database_name,
@@ -768,7 +786,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListBatchLoadTasks")
+            config_overrides,
+            OperationLogging("ListBatchLoadTasks"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.list_batch_load_tasks_request.ListBatchLoadTasksRequest = {}
         if next_token is not None:
@@ -851,7 +871,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListDatabases")
+            config_overrides, OperationLogging("ListDatabases"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.list_databases_request.ListDatabasesRequest = {}
         if next_token is not None:
@@ -933,7 +953,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListTables")
+            config_overrides, OperationLogging("ListTables"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.list_tables_request.ListTablesRequest = {}
         if database_name is not None:
@@ -1013,7 +1033,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListTagsForResource")
+            config_overrides,
+            OperationLogging("ListTagsForResource"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
             "resource_arn": resource_arn
@@ -1063,7 +1085,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ResumeBatchLoadTask")
+            config_overrides,
+            OperationLogging("ResumeBatchLoadTask"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.resume_batch_load_task_request.ResumeBatchLoadTaskRequest = {
             "task_id": task_id
@@ -1114,7 +1138,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("TagResource")
+            config_overrides, OperationLogging("TagResource"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.tag_resource_request.TagResourceRequest = {
             "resource_arn": resource_arn,
@@ -1166,7 +1190,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UntagResource")
+            config_overrides, OperationLogging("UntagResource"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.untag_resource_request.UntagResourceRequest = {
             "resource_arn": resource_arn,
@@ -1220,7 +1244,9 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateDatabase")
+            config_overrides,
+            OperationLogging("UpdateDatabase"),
+            discovers_endpoint=True,
         )
         input_: capo_timestream_write.types.update_database_request.UpdateDatabaseRequest = {
             "database_name": database_name,
@@ -1283,7 +1309,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateTable")
+            config_overrides, OperationLogging("UpdateTable"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.update_table_request.UpdateTableRequest = {
             "database_name": database_name,
@@ -1347,7 +1373,7 @@ class TimestreamWriteClient:
             return OperationResponse(output=output, response=http_response)
 
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("WriteRecords")
+            config_overrides, OperationLogging("WriteRecords"), discovers_endpoint=True
         )
         input_: capo_timestream_write.types.write_records_request.WriteRecordsRequest = {
             "database_name": database_name,
